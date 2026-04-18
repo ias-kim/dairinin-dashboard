@@ -25,6 +25,8 @@ export interface HitlEntry {
   slack_ts: string;
   thread_id: string;
   email_id: string;
+  subject: string;
+  sender: string;
   created_at: string;
 }
 

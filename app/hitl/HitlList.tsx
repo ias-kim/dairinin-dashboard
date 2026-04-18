@@ -5,7 +5,7 @@ import { HitlEntry, approveHitl, rejectHitl } from "@/lib/api";
 
 export default function HitlList({ initial }: { initial: HitlEntry[] }) {
   const [items, setItems]     = useState<HitlEntry[]>(initial);
-  const [loading, setLoading] = useState<string | null>(null); // slack_ts 중
+  const [loading, setLoading] = useState<string | null>(null);
 
   async function handle(slackTs: string, action: "approve" | "reject") {
     setLoading(slackTs);
@@ -38,11 +38,18 @@ export default function HitlList({ initial }: { initial: HitlEntry[] }) {
             className="rounded-lg border border-zinc-800 bg-zinc-900 px-5 py-4 flex items-center justify-between gap-4"
           >
             <div className="space-y-1 min-w-0">
-              <p className="text-xs text-zinc-400 truncate">
-                email_id: <span className="text-zinc-300">{item.email_id}</span>
+              {/* 제목 */}
+              <p className="text-sm text-zinc-200 truncate font-medium">
+                {item.subject || "(제목 없음)"}
               </p>
-              <p className="text-[10px] text-zinc-600">
+              {/* 발신자 */}
+              <p className="text-xs text-zinc-500 truncate">
+                {item.sender || "(발신자 없음)"}
+              </p>
+              {/* 메타 */}
+              <p className="text-[10px] text-zinc-700">
                 {new Date(item.created_at).toLocaleString("ko-KR")}
+                <span className="ml-2 text-zinc-800">{item.email_id}</span>
               </p>
             </div>
             <div className="flex gap-2 shrink-0">
